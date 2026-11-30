@@ -32,6 +32,9 @@ spec:
     spec:
       imagePullSecrets:
         - name: {{ .Values.imagePullSecrets.name }}
+      {{- with .Values.async.api.deployment.terminationGracePeriodSeconds }}
+      terminationGracePeriodSeconds: {{ . }}
+      {{- end }}
       {{- with .Values.async.api.deployment.nodeSelector }}
       nodeSelector:
         {{- toYaml . | nindent 8 }}

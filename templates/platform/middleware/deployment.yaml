@@ -35,6 +35,9 @@ spec:
       {{- end }}
       imagePullSecrets:
         - name: {{ .Values.imagePullSecrets.name }}
+      {{- with .Values.platform.middleware.deployment.terminationGracePeriodSeconds }}
+      terminationGracePeriodSeconds: {{ . }}
+      {{- end }}
       {{- with .Values.platform.middleware.deployment.nodeSelector }}
       nodeSelector:
         {{- toYaml . | nindent 8 }}
