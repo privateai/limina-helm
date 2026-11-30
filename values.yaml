@@ -1296,6 +1296,7 @@ platform:
       # Add workers when the average cpu use exceeds this percentage of platform.worker.deployment.requests.cpu, which must be set
       targetCPUUtilizationPercentage: 70
       # Optionally add workers when the average memory use exceeds this percentage of platform.worker.deployment.requests.memory, which must be set
+      # If you prefer to scale only based on memory, please comment out the targetCPUUtilizationPercentage entry above
       # targetMemoryUtilizationPercentage: 80
       # Optional scaling behavior. For more details see https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/#configurable-scaling-behavior
       behavior: {}
