@@ -158,10 +158,10 @@ core:
       repository: ""
       name: "deid"
       pullPolicy: "IfNotPresent"
-      # Can be a direct version tag / container flavour (i.e. 4.0.4-cpu-text) OR a 'latest' tag (i.e. cpu, cpu-text, gpu, gpu-text)
+      # Can be a direct version tag / container flavour (i.e. 4.6.0-cpu-text) OR a 'latest' tag (i.e. cpu, cpu-text, gpu, gpu-text)
       # It is recommended to pin to a specific version for production environments
       # If using -gpu or -gpu-text, ensure you complete the section core.deployment.gpu with the appropriate settings
-      tag: "4.5.2-cpu"
+      tag: "4.6.0-cpu"
 
     # https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#requests-and-limits
     limits: {}
@@ -836,6 +836,12 @@ platform:
 
     # Persistent volume claim settings for the shared platform file store
     pvc:
+      # Optionally use an existing persistent volume claim in the release namespace instead of creating one
+      # If set, the chart creates neither the persistent volume claim nor the storage class, and ignores the rest of pvc and storageClass
+      # The claim must allow the middleware and worker pods to read and write at the same time, e.g. with the ReadWriteMany access mode
+      existingClaim: ""
+      # existingClaim: "limina-platform-files"
+
       # Add optional annotations for the pvc
       annotations: {}
       # Example annotations
@@ -850,6 +856,7 @@ platform:
       storage: "100Gi"
 
     # Storage class settings for the shared platform file store
+    # Ignored if pvc.existingClaim is set
     storageClass:
       # Add optional annotations for the storage class
       annotations: {}

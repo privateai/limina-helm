@@ -106,10 +106,17 @@ and to the azurekv provider with authType WorkloadIdentity (serviceAccountRef, u
 {{- end }}
 
 {{/*
-Persistent volume claim name for the Limina Platform file store.
+Persistent volume claim name for the async file store: the existing claim when set, else the one the chart creates.
+*/}}
+{{- define "limina.async.claimName" -}}
+{{- default (printf "%s-async" (include "limina.fullname" .)) .Values.async.shared.pvc.existingClaim }}
+{{- end }}
+
+{{/*
+Persistent volume claim name for the Limina Platform file store: the existing claim when set, else the one the chart creates.
 */}}
 {{- define "limina.platform.claimName" -}}
-{{- printf "%s-platform" (include "limina.fullname" .) }}
+{{- default (printf "%s-platform" (include "limina.fullname" .)) .Values.platform.shared.pvc.existingClaim }}
 {{- end }}
 
 {{/*

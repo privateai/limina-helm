@@ -127,7 +127,7 @@ spec:
         {{- if .Values.async.shared.enabled }}
         - name: shared-filestore
           persistentVolumeClaim:
-            claimName: {{ include "limina.fullname" . }}-async
+            claimName: {{ include "limina.async.claimName" . }}
         {{- end }}
       {{- if .Values.core.deployment.gpu }}
         - name: dshm-volume

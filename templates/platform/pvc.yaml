@@ -1,4 +1,4 @@
-{{- if .Values.platform.shared.enabled }}
+{{- if and .Values.platform.shared.enabled (not .Values.platform.shared.pvc.existingClaim) }}
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:

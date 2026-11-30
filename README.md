@@ -182,6 +182,14 @@ externalSecrets:
         remoteRefKey: "limina-shared" # The secret in your secret store containing the redis key
 ```
 
+- To keep the async files on a persistent volume claim you already have, e.g. one created outside the chart or by an earlier deployment, set `async.shared.pvc.existingClaim` to its name. The claim must be in the release namespace and support the `ReadWriteMany` access mode, since the api, custodian and processor mount it at the same time. The chart then creates neither the persistent volume claim nor the storage class, and ignores the other `async.shared.pvc` and `async.shared.storageClass` settings
+```yaml
+async:
+  shared:
+    pvc:
+      existingClaim: "limina-async-files"
+```
+
 - Proceed with installing limina via helm into the limina namespace
 ```console
 helm upgrade --install \
@@ -298,6 +306,14 @@ platform:
       create: true
       annotations:
         eks.amazonaws.com/role-arn: "arn:aws:iam::111122223333:role/limina-platform"
+```
+
+- To keep the platform files on a persistent volume claim you already have, e.g. one created outside the chart or by an earlier deployment, set `platform.shared.pvc.existingClaim` to its name. The claim must be in the release namespace and support the `ReadWriteMany` access mode, since the middleware and worker mount it at the same time. The chart then creates neither the persistent volume claim nor the storage class, and ignores the other `platform.shared.pvc` and `platform.shared.storageClass` settings
+```yaml
+platform:
+  shared:
+    pvc:
+      existingClaim: "limina-platform-files"
 ```
 
 - On AWS, you can expose the ui through the AWS Load Balancer Controller with an ACM certificate instead of haproxy and cert-manager

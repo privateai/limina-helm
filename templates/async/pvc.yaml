@@ -1,8 +1,8 @@
-{{ if .Values.async.shared.enabled }}
+{{ if and .Values.async.shared.enabled (not .Values.async.shared.pvc.existingClaim) }}
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: {{ include "limina.fullname" . }}-async
+  name: {{ include "limina.async.claimName" . }}
   namespace: {{ .Release.Namespace }}
   {{- with .Values.async.shared.pvc.annotations }}
   annotations:
