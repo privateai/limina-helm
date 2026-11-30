@@ -5,3 +5,6 @@ async:
       data:
         - name: "REDIS_KEY"
           value: "ci-redis-key"
+  api:
+    deployment:
+      terminationGracePeriodSeconds: 60

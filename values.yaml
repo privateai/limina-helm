@@ -129,6 +129,11 @@ core:
     strategy:
       type: "RollingUpdate"
 
+    # Number of seconds kubernetes waits for a core pod to shut down gracefully before stopping it, so in-progress requests can finish
+    # This applies to the whole core pod, including the async processor container if async.shared.enabled is true
+    # Set to null to use the kubernetes default of 30 seconds
+    terminationGracePeriodSeconds: 120
+
     # Add custom annotations to the core deployment object itself. Use podAnnotations below for annotations on its pods
     annotations: {}
     # Example annotation for Stakater Reloader, which restarts the pods when a configmap or secret they use changes. See the README
@@ -434,6 +439,10 @@ async:
       strategy:
         type: "RollingUpdate"
 
+      # Optionally set the number of seconds kubernetes waits for an api pod to shut down gracefully before stopping it
+      # If not set, the kubernetes default of 30 seconds is used
+      # terminationGracePeriodSeconds: 30
+
       # Add custom annotations to the api deployment object itself. Use podAnnotations below for annotations on its pods
       annotations: {}
       # Example annotation for Stakater Reloader, which restarts the pods when a configmap or secret they use changes. See the README
@@ -597,6 +606,10 @@ async:
       # Specify a deployment strategy
       strategy:
         type: "RollingUpdate"
+
+      # Optionally set the number of seconds kubernetes waits for a custodian pod to shut down gracefully before stopping it
+      # If not set, the kubernetes default of 30 seconds is used
+      # terminationGracePeriodSeconds: 30
 
       # Add custom annotations to the custodian deployment object itself. Use podAnnotations below for annotations on its pods
       annotations: {}
@@ -925,6 +938,10 @@ platform:
       strategy:
         type: "RollingUpdate"
 
+      # Optionally set the number of seconds kubernetes waits for a middleware pod to shut down gracefully before stopping it
+      # If not set, the kubernetes default of 30 seconds is used
+      # terminationGracePeriodSeconds: 30
+
       # Add custom annotations to the middleware deployment object itself. Use podAnnotations below for annotations on its pods
       annotations: {}
       # Example annotation for Stakater Reloader, which restarts the pods when a configmap or secret they use changes. See the README
@@ -1142,6 +1159,10 @@ platform:
       strategy:
         type: "RollingUpdate"
 
+      # Optionally set the number of seconds kubernetes waits for a ui pod to shut down gracefully before stopping it
+      # If not set, the kubernetes default of 30 seconds is used
+      # terminationGracePeriodSeconds: 30
+
       # Add custom annotations to the ui deployment object itself. Use podAnnotations below for annotations on its pods
       annotations: {}
       # Example annotation for Stakater Reloader, which restarts the pods when a configmap or secret they use changes. See the README
@@ -1328,6 +1349,10 @@ platform:
       # Specify a deployment strategy
       strategy:
         type: "Recreate"
+
+      # Number of seconds kubernetes waits for a worker pod to shut down gracefully before stopping it, so in-progress jobs can finish
+      # Set to null to use the kubernetes default of 30 seconds
+      terminationGracePeriodSeconds: 45
 
       # Add custom annotations to the worker deployment object itself. Use podAnnotations below for annotations on its pods
       annotations: {}

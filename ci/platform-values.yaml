@@ -24,6 +24,8 @@ platform:
       requests:
         cpu: "100m"
         memory: "100Mi"
+    deployment:
+      terminationGracePeriodSeconds: 60
   worker:
     configmap:
       data:
