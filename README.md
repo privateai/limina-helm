@@ -132,7 +132,7 @@ core:
             value: "gpu"
             effect: "NoSchedule"
     image:
-      tag: "4.5.1.2-gpu" # or "4.5.1.2-gpu-text"
+      tag: "4.6.0-gpu" # or "4.6.0-gpu-text"
 ```
 
 Proceed with installing limina via helm into the limina namespace
