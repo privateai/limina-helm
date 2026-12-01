@@ -28,7 +28,7 @@ kubectl -n limina create secret docker-registry crprivateaiprod-creds \
 helm registry login crprivateaiprod.azurecr.io
 
 # Create a custom values file for your specific installation
-helm show values oci://crprivateaiprod.azurecr.io/helm/limina:0.3.1 > "$(date +%Y%m%d).values.yaml"
+helm show values oci://crprivateaiprod.azurecr.io/helm/limina:0.4.0 > "$(date +%Y%m%d).values.yaml"
 
 # Copy your license.json file contents and paste them into the core.license.data section of the custom values.yaml file with single quotes surrounding, as per below
 core:
@@ -50,7 +50,7 @@ helm upgrade --install \
   limina oci://crprivateaiprod.azurecr.io/helm/limina \
   --namespace limina \
   -f "$(date +%Y%m%d).values.yaml" \
-  --version 0.3.1
+  --version 0.4.0
 ```
 
 ## Testing
@@ -132,7 +132,7 @@ core:
             value: "gpu"
             effect: "NoSchedule"
     image:
-      tag: "4.5.1.2-gpu" # or "4.5.1.2-gpu-text"
+      tag: "4.6.0-gpu" # or "4.6.0-gpu-text"
 ```
 
 Proceed with installing limina via helm into the limina namespace
@@ -141,7 +141,7 @@ helm upgrade --install \
   limina oci://crprivateaiprod.azurecr.io/helm/limina \
   --namespace limina \
   -f "$(date +%Y%m%d).values.yaml" \
-  --version 0.3.1
+  --version 0.4.0
 ```
 
 
@@ -182,13 +182,21 @@ externalSecrets:
         remoteRefKey: "limina-shared" # The secret in your secret store containing the redis key
 ```
 
+- To keep the async files on a persistent volume claim you already have, e.g. one created outside the chart or by an earlier deployment, set `async.shared.pvc.existingClaim` to its name. The claim must be in the release namespace and support the `ReadWriteMany` access mode, since the api, custodian and processor mount it at the same time. The chart then creates neither the persistent volume claim nor the storage class, and ignores the other `async.shared.pvc` and `async.shared.storageClass` settings
+```yaml
+async:
+  shared:
+    pvc:
+      existingClaim: "limina-async-files"
+```
+
 - Proceed with installing limina via helm into the limina namespace
 ```console
 helm upgrade --install \
   limina oci://crprivateaiprod.azurecr.io/helm/limina \
   --namespace limina \
   -f "$(date +%Y%m%d).values.yaml" \
-  --version 0.3.1
+  --version 0.4.0
 ```
 
 
@@ -300,6 +308,14 @@ platform:
         eks.amazonaws.com/role-arn: "arn:aws:iam::111122223333:role/limina-platform"
 ```
 
+- To keep the platform files on a persistent volume claim you already have, e.g. one created outside the chart or by an earlier deployment, set `platform.shared.pvc.existingClaim` to its name. The claim must be in the release namespace and support the `ReadWriteMany` access mode, since the middleware and worker mount it at the same time. The chart then creates neither the persistent volume claim nor the storage class, and ignores the other `platform.shared.pvc` and `platform.shared.storageClass` settings
+```yaml
+platform:
+  shared:
+    pvc:
+      existingClaim: "limina-platform-files"
+```
+
 - On AWS, you can expose the ui through the AWS Load Balancer Controller with an ACM certificate instead of haproxy and cert-manager
 ```yaml
 platform:
@@ -324,7 +340,7 @@ helm upgrade --install \
   limina oci://crprivateaiprod.azurecr.io/helm/limina \
   --namespace limina \
   -f "$(date +%Y%m%d).values.yaml" \
-  --version 0.3.1
+  --version 0.4.0
 ```
 
 #### Worker autoscaling
@@ -460,7 +476,7 @@ helm upgrade --install \
   limina oci://crprivateaiprod.azurecr.io/helm/limina \
   --namespace limina \
   -f "$(date +%Y%m%d).values.yaml" \
-  --version 0.3.1
+  --version 0.4.0
 ```
 
 ### External Secrets Operator
@@ -717,5 +733,5 @@ helm upgrade --install \
   limina oci://crprivateaiprod.azurecr.io/helm/limina \
   --namespace limina \
   -f "$(date +%Y%m%d).values.yaml" \
-  --version 0.3.1
+  --version 0.4.0
 ```
